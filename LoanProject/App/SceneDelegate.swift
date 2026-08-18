@@ -13,6 +13,7 @@ import UIKit
 final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
     var window: UIWindow?
+    private var coordinator: AppCoordinator?
 
     func scene(
         _ scene: UIScene,
@@ -21,17 +22,14 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     ) {
         guard let windowScene = scene as? UIWindowScene else { return }
 
-        let window = UIWindow(windowScene: windowScene)
-        window.rootViewController = makeRootViewController()
-        window.makeKeyAndVisible()
-        self.window = window
-    }
+        let coordinator = AppCoordinator()
+        coordinator.start()
 
-    private func makeRootViewController() -> UIViewController {
-        let repository = RemoteLoanRepository()
-        let listViewController = LoanListViewController(
-            viewModel: LoanListViewModel(repository: repository)
-        )
-        return UINavigationController(rootViewController: listViewController)
+        let window = UIWindow(windowScene: windowScene)
+        window.rootViewController = coordinator.navigationController
+        window.makeKeyAndVisible()
+
+        self.coordinator = coordinator
+        self.window = window
     }
 }
