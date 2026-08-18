@@ -46,6 +46,9 @@ final class AppCoordinator {
     }
 
     private func showDocuments(for loan: Loan) {
-        // Added with the documents screen.
+        let viewController = LoanDocumentsViewController(
+            viewModel: LoanDocumentsViewModel(loan: loan, repository: repository)
+        )
+        navigationController.pushViewController(viewController, animated: true)
     }
 }
