@@ -28,9 +28,10 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     }
 
     private func makeRootViewController() -> UIViewController {
-        // Replaced by the loan list screen once it lands.
-        let placeholder = UIViewController()
-        placeholder.view.backgroundColor = .systemBackground
-        return UINavigationController(rootViewController: placeholder)
+        let repository = RemoteLoanRepository()
+        let listViewController = LoanListViewController(
+            viewModel: LoanListViewModel(repository: repository)
+        )
+        return UINavigationController(rootViewController: listViewController)
     }
 }
